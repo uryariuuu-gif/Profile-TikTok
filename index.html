@@ -226,10 +226,11 @@ html,body{background:#000}
 .rd{left:144px;top:13px;width:22px;height:22px;font-size:0}
 .tabs{top:686px}.empty{top:936px}
 /* البانر يمتد للأعلى (خلف منطقة شريط الحالة) */
-#prof,#edit{top:84px;overflow:visible}
-#prof .bw{top:-84px;height:584px}#edit .bw{top:-84px;height:534px}.ecor{top:403px}
-#edit .shade{top:-84px;height:284px}
-.grid{top:885px}.dots{top:calc(var(--pl,0px) + 176px)}
+#prof{top:36px;overflow:visible}
+#prof .bw{top:-36px;height:476px}
+/* صفحة add background كما كانت في الأول */
+#edit .bw{top:0;height:345px}.ecor{top:298px}
+.grid{top:837px}.dots{top:calc(var(--pl,0px) + 128px)}
 .bior{height:180px;align-items:center;padding-top:0}.bior textarea{height:57px}.bior .ch{margin-top:0}
 .ring{background:transparent}
 </style>
@@ -310,7 +311,7 @@ function idb(){return new Promise(function(res){try{var r=indexedDB.open('tt',1)
 function kvGet(k){return idb().then(function(d){return d?new Promise(function(res){try{var q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=function(){res(q.result)};q.onerror=function(){res()}}catch(e){res()}}):undefined})}
 function kvSet(k,v){return idb().then(function(d){if(d)try{d.transaction('kv','readwrite').objectStore('kv').put(v,k)}catch(e){}})}
 function ty(f){return f.type.indexOf('video')==0?'video':'image'}
-var A=1080/584,cp=null,cEl=null,cg=null;
+var A=1080/476,cp=null,cEl=null,cg=null;
 function nat(n){return [n.naturalWidth||n.videoWidth,n.naturalHeight||n.videoHeight]}
 function defPos(n){var d=nat(n),nw=d[0],nh=d[1];if(!nw)return null;if(nw/nh>=A){var w=A*nh/nw;return {x:(1-w)/2,y:0,w:w}}return {x:0,y:0,w:1}}
 function lay(n,p){var d=nat(n),nw=d[0],nh=d[1];if(!nw||p.w==null)return;var s=1080/(p.w*nw);n.style.width=(nw*s)+'px';n.style.height=(nh*s)+'px';n.style.left=(-p.x*nw*s)+'px';n.style.top=(-p.y*nh*s)+'px'}
